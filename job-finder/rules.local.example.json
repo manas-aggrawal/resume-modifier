@@ -1,0 +1,34 @@
+{
+  "_readme": "An example for someone who wants backend work. Copy to rules.local.json, keep the keys you need and change them. This file itself is never read.",
+  "freshDays": 7,
+  "salaryTopMin": 120000,
+  "maxYears": 4,
+  "referral": [
+    "example company"
+  ],
+  "focus": {
+    "question": "Is building backend systems clearly the main work?",
+    "words": "back-?\\s?end|\\bapis?\\b|micro-?services|distributed systems|database|postgres|server-side|event-driven|scalab|cloud|\\baws\\b|\\bgcp\\b|azure|queue|data (model|pipeline)",
+    "minWords": 4,
+    "otherWords": "front-?\\s?end|react|\\bcss\\b|\\bui\\b|user interface|design system|figma|pixel",
+    "sureTitle": "back-?\\s?end|api engineer",
+    "askTitle": "product|founding|forward|full-?\\s?stack|\\bai\\b|technical staff",
+    "sureCompanies": [
+      "google",
+      "microsoft"
+    ]
+  },
+  "askIf": [
+    {
+      "pattern": "firmware|device driver|kernel|\\brtos\\b",
+      "question": "Is this low-level or embedded work?"
+    }
+  ],
+  "judge": {
+    "accept": "Backend work in any stack: web APIs, distributed services, payments, platforms, LLM agent backends. Full-stack and founding roles only when backend is clearly the main work.",
+    "reject": "Embedded, front-end-leaning, mobile, ML research, QA and data science roles."
+  },
+  "title": {
+    "wrongField": "front-?\\s?end|\\bui\\b|\\bux\\b|\\bios\\b|android|mobile|firmware|embedded|kernel|driver|compiler|fpga|asic|hardware|robot|controls|autonomy|perception|graphics|\\bgame|\\bhpc\\b|\\bqa\\b|quality|\\btest\\b|\\bsdet\\b|data scien|machine learning|\\bml\\b|computer vision|research|analyst|designer|sales|solutions? (engineer|consultant)|support engineer|network engineer|mechanical|electrical|intern\\b|internship|co-?op|recruit|marketing|account"
+  }
+}

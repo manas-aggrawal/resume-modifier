@@ -5,6 +5,7 @@
 !/README.md
 !/CLAUDE.md
 !/examples/
+!/job-finder/
 !/studio/
 !/tools/
 
@@ -15,7 +16,9 @@ node_modules/
 !.env.example
 *.local.*
 !/tools/apply.config.local.example.json
+!/job-finder/rules.local.example.json
 *.pem
 *service-account*.json
 /studio/data/
+/job-finder/data/
 /studio/extension/port.js

@@ -3,6 +3,7 @@
 Makes a one-page resume and a short outreach message for each job you pick, using only facts you have checked. Claude writes, a script checks every number and skill against your own career database, and a fresh reader has to understand every line before you see it.
 
 - **Resume Studio** (`studio/`): a local web app and Chrome extension. It lists jobs from your Google Sheet, makes the resumes, answers application questions and marks jobs applied.
+- **Job finder** (`job-finder/`): finds new jobs that fit you and adds them to that sheet. Optional: you can also fill the sheet yourself.
 - **Claude Code in this folder** (`CLAUDE.md`, `tools/`): the same steps from a chat.
 
 Everything runs on your computer. Your career data goes only to Claude, on your own account, and your job list stays in your Google Sheet.
@@ -23,7 +24,7 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop), [Node
 
 Then check every number yourself. The resumes are only as honest as this file.
 
-**3. Make the Google Sheet.** It needs two tabs with these headings in row 1, in any order:
+**3. Make the Google Sheet.** An empty one is enough: after step 4, `cd job-finder && npm run setup` adds the tabs and headings. If you make them yourself, use these headings in row 1. Any order works for Resume Studio, but the job finder needs its own order in `To Apply`:
 
 | Tab | Needed | Used when present |
 | --- | --- | --- |
@@ -43,6 +44,8 @@ Then check every number yourself. The resumes are only as honest as this file.
 
 Press **Connect Claude** on the page the first time. The [studio README](studio/README.md) covers the Chrome extension and daily use.
 
+**6. Find jobs (optional).** Set what you are looking for and run the job finder. See its [README](job-finder/README.md).
+
 ## Make it yours
 
 These files are gitignored, so they never leave your computer through git:
@@ -53,8 +56,9 @@ These files are gitignored, so they never leave your computer through git:
 | `resume_db.json` | Your facts. |
 | `CLAUDE.local.md` | Your own writing rules, in plain English. They win over `CLAUDE.md`. |
 | `tools/apply.config.local.json` | Your own check settings: banned words, main employers, projects to always include, message template. `tools/apply.config.local.example.json` shows the options. |
+| `job-finder/rules.local.json` | What jobs you want: titles, level, pay, place. `job-finder/rules.local.example.json` is a full example. |
 | `recommendations.json` | Optional quotes from people you worked with. |
-| `jobs/`, `tailored/`, `studio/data/` | What the tools make. |
+| `jobs/`, `tailored/`, `studio/data/`, `job-finder/data/` | What the tools make. |
 
 `.gitignore` tracks only the shared folders, so new files at the top level stay private too.
 

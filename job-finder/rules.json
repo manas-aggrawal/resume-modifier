@@ -1,0 +1,51 @@
+{
+  "_readme": "Defaults: software jobs in the US, up to 4 years of experience. Put your own values in rules.local.json (gitignored); a key there replaces the same key here. rules.local.example.json is a full example. Patterns are regular expressions, upper and lower case alike.",
+  "_keys": {
+    "freshDays": "skip jobs first posted longer ago",
+    "salaryTopMin": "skip jobs whose top salary is below this; 0 turns it off",
+    "maxYears": "the most years of experience a job may ask for",
+    "usOnly": "false: any country",
+    "bannedSites": "never use these sites",
+    "referral": "companies where you know someone; marked in the report",
+    "focus": "null, or how to tell that a job is mainly the kind of work you want",
+    "askIf": "[{pattern, question}]: a question for the assistant when a description matches",
+    "judge": "plain words for the assistant that decides unclear jobs",
+    "title": "want: titles to look at; tooSenior and wrongField: titles to drop"
+  },
+  "freshDays": 7,
+  "salaryTopMin": 0,
+  "maxYears": 4,
+  "usOnly": true,
+  "bannedSites": [],
+  "referral": [],
+  "focus": null,
+  "askIf": [],
+  "judge": {
+    "accept": "Software engineering roles that fit the person's career database and level.",
+    "reject": "Roles that are mostly not software engineering, or need clearly more experience than maxYears."
+  },
+  "sources": {
+    "script": [
+      "Ashby boards",
+      "Greenhouse boards",
+      "Lever boards",
+      "Workday boards",
+      "Hacker News Who is hiring"
+    ],
+    "search": [
+      "Big tech careers pages",
+      "Other employer careers pages",
+      "YC / Work at a Startup",
+      "Wellfound",
+      "GitHub new-grad trackers",
+      "LinkedIn search extracts",
+      "Indeed search extracts",
+      "Built In"
+    ]
+  },
+  "title": {
+    "want": "software|\\bswe\\b|\\bsde\\b|back-?\\s?end|full-?\\s?stack|platform engineer|product engineer|forward[- ]deployed|founding engineer|api engineer|infrastructure engineer|data platform|member of technical staff|application(s)? (engineer|developer)|\\b(java|python|node(\\.?js)?|golang|go|ruby|php|\\.net|c#) (engineer|developer)|cloud engineer|integration(s)? engineer|identity engineer|payments engineer|ai engineer",
+    "tooSenior": "\\b(senior|sr\\.?|staff|principal|lead|manager|architect|director|head|vp|distinguished|fellow|iii|iv|[3-9])\\b|\\bl[5-9]\\b",
+    "wrongField": "firmware|fpga|asic|hardware|analyst|designer|sales|recruit|marketing|account|mechanical|electrical|intern\\b|internship|co-?op"
+  }
+}
