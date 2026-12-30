@@ -1,0 +1,29 @@
+# Started by start.sh, which reads studio/.env.
+name: resume-studio
+services:
+  studio:
+    image: resume-studio
+    build: .
+    env_file: .env
+    environment: # these win over .env
+      TZ: ${TZ:-America/New_York}
+      PORT: ${PORT:-4848}
+      REPO: /repo
+      DATA: /data
+      REPO_RW: /repo-rw
+      SAVE_DIR: /saved
+      HOST_REPO: ${HOST_REPO:-resume-modifier}
+      HOST_SAVE_DIR: ${HOST_SAVE_DIR:-tailored}
+    volumes:
+      - ..:/repo:ro # your database, rules and past resumes: read only
+      - ..:/repo-rw # used for one thing only: facts you save from chat
+      - ${HOST_SAVE_DIR:-../tailored}:/saved # "Save resume" puts PDFs here
+      - ./data:/data
+      - ./data/fonts:/usr/share/fonts/mac:ro
+      - claude:/home/node # Claude sign-in
+    ports:
+      - 127.0.0.1:${PORT:-4848}:${PORT:-4848} # this computer only
+    init: false
+    restart: unless-stopped
+volumes:
+  claude:

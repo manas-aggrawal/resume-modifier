@@ -1,0 +1,129 @@
+{
+ "model": "heavy",
+ "context": "career",
+ "input": {
+  "type": "object",
+  "properties": {
+   "company": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "jd": {
+    "type": "string"
+   },
+   "previous": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "jd": {
+       "type": "string"
+      },
+      "priority": {
+       "enum": [
+        "must",
+        "nice"
+       ]
+      },
+      "status": {
+       "enum": [
+        "evidence",
+        "confirmed",
+        "gap"
+       ]
+      },
+      "db_refs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "use": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "jd",
+      "priority",
+      "status",
+      "db_refs",
+      "use"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "errors": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "company",
+   "role",
+   "jd"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "level": {
+    "enum": [
+     "newgrad",
+     "experienced"
+    ]
+   },
+   "points": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "jd": {
+       "type": "string"
+      },
+      "priority": {
+       "enum": [
+        "must",
+        "nice"
+       ]
+      },
+      "status": {
+       "enum": [
+        "evidence",
+        "confirmed",
+        "gap"
+       ]
+      },
+      "db_refs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "use": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "jd",
+      "priority",
+      "status",
+      "db_refs",
+      "use"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "level",
+   "points"
+  ],
+  "additionalProperties": false
+ }
+}

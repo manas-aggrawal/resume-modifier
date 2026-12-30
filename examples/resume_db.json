@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "last_updated": "2026-01-01",
+    "notes": "A made-up example. Replace everything with your own facts and check every number yourself: a resume can only use what is in here.",
+    "open_questions": [
+      "List anything you are unsure about, e.g. was the latency number p95 or an average?"
+    ]
+  },
+  "profile": {
+    "name": "Alex Example",
+    "location": "Springfield, ST",
+    "phone": "(000) 000-0000",
+    "email": "alex@example.com",
+    "links": {
+      "portfolio": "https://example.com",
+      "linkedin": "https://www.linkedin.com/in/alex-example/",
+      "github": "https://github.com/alex-example"
+    },
+    "work_authorization": "Say here what you may and may not claim about work authorization."
+  },
+  "education": [
+    {
+      "id": "edu_ms",
+      "org": "Example University",
+      "location": "Springfield, ST",
+      "degree": "Master of Science, Computer Science",
+      "gpa": "3.9",
+      "start": "2024-09",
+      "end": "2026-05",
+      "resume_bullets_current": [
+        "Teaching Assistant for Software Engineering, supporting 120 students through weekly labs and code reviews"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp_northwind",
+      "company": "Northwind Shop",
+      "company_context": "An online grocery store with same-day delivery.",
+      "title": "Software Engineer",
+      "location": "Springfield, ST",
+      "start": "2022-01",
+      "end": "2024-06",
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "AWS SQS"
+      ],
+      "exclude_from_resumes": false,
+      "achievements": [
+        {
+          "id": "nw_checkout_api",
+          "headline": "Checkout API",
+          "bullet": "Built the checkout REST API for Northwind Shop, an online grocery store, serving 2M+ requests a day, with Redis caching that cut database load by 60%",
+          "what": "Every checkout read the same prices and stock from the database, which slowed the site at busy times. Built a new API that caches them.",
+          "impact": "Checkout stayed fast at peak hours.",
+          "scale": [
+            "2M+ requests a day"
+          ],
+          "metrics": [
+            "60% less database load"
+          ],
+          "tech": [
+            "Node.js",
+            "TypeScript",
+            "PostgreSQL",
+            "Redis"
+          ],
+          "themes": [
+            "backend",
+            "performance",
+            "caching",
+            "commerce"
+          ],
+          "details": [
+            "Cache keys per store and product, cleared by stock events"
+          ],
+          "honesty_note": null,
+          "on_current_resume": true
+        },
+        {
+          "id": "nw_order_events",
+          "headline": "Order events",
+          "bullet": "Built an event-driven order pipeline on AWS SQS with retries and dead-letter queues, so no grocery order was lost when the delivery partner's API was down",
+          "what": "Orders were lost when the delivery partner's API failed. Moved them onto a queue.",
+          "impact": "Support stopped re-entering lost orders by hand.",
+          "scale": [],
+          "metrics": [],
+          "tech": [
+            "AWS SQS",
+            "Node.js"
+          ],
+          "themes": [
+            "backend",
+            "reliability",
+            "event-driven"
+          ],
+          "details": [],
+          "honesty_note": null,
+          "on_current_resume": true
+        }
+      ]
+    },
+    {
+      "id": "exp_old_job",
+      "company": "Old Job",
+      "company_context": "An entry you keep for yourself but never want on a resume.",
+      "title": "Intern",
+      "location": "Springfield, ST",
+      "start": "2021-06",
+      "end": "2021-08",
+      "stack": [],
+      "exclude_from_resumes": true,
+      "achievements": []
+    }
+  ],
+  "research": [],
+  "teaching": [],
+  "projects": [
+    {
+      "id": "proj_trailmate",
+      "name": "TrailMate: Hiking Route Planner",
+      "tagline": "A web app where hikers plan routes and share them with friends",
+      "repo": "https://github.com/alex-example/trailmate",
+      "on_current_resume": true,
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "React"
+      ],
+      "achievements": [
+        {
+          "id": "tm_overview",
+          "headline": "TrailMate",
+          "bullet": "Built a web app where hikers plan routes and share them with friends, with a FastAPI and PostgreSQL backend that suggests trails by distance and climb",
+          "metrics": [],
+          "tech": [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "React"
+          ],
+          "themes": [
+            "backend",
+            "full-stack"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "TypeScript",
+      "SQL"
+    ],
+    "frameworks": [
+      "Node.js",
+      "FastAPI",
+      "React"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "Redis"
+    ],
+    "cloud_devops": [
+      "AWS (SQS, Lambda, S3)",
+      "Docker",
+      "CI/CD"
+    ],
+    "other": [
+      "REST APIs",
+      "e2e testing"
+    ],
+    "user_confirmed": {
+      "skills": [],
+      "source": "Skills you confirmed that no entry above shows"
+    }
+  },
+  "resume_format": {
+    "length": "1 page",
+    "skill_labels": [
+      "Languages:",
+      "Frameworks:",
+      "Database:",
+      "Cloud & DevOps:",
+      "Others:"
+    ],
+    "typical_counts": {
+      "most recent role": 6,
+      "previous role": 4,
+      "each project": 1,
+      "education bullets": 1
+    }
+  }
+}

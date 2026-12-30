@@ -1,0 +1,3 @@
+#!/bin/sh
+# resume-modifier starts Pages with this. Here LibreOffice does that job, so there is nothing to open.
+exit 0

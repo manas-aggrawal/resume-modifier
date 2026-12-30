@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Studio",
+  "version": "1.0.2",
+  "description": "Tailored resumes, messages and answers next to the job page. Works with the Resume Studio app on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvwWFLvi1LkgN+6at0hHLYW/kFQ8bITLNvd9Xvs+EJOPsTTQaI4MQYdpTKTXkx/JDr+gZ+c9L7IUUuCtgC8cK0htqgu2HWQ5MsSIF4JeKpgXMQHq2t4eBxu9RDD9Mtc2o3RQFwn24SdyZzVAq5GBQwOO0hRtGT0gcViIArASmHGV5zvYVg8gL6TRj5n1VlJEsJzKvFSxJPrA/ZyD6Z0K0Se7ZoCZ1EaJXHOF3IZiLRL4PUkm4BuC5bqapdRrdniwVMOqZLpc6M3w3gHhVpAt/68A6kA/zKctNLDgjBwUaSb5CV2PjaM+l6t2tVLN/NCvZYtZHK6S2749j5vP0K4OzlwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Resume Studio"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

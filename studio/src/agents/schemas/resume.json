@@ -1,0 +1,274 @@
+{
+ "model": "heavy",
+ "context": "career",
+ "input": {
+  "type": "object",
+  "properties": {
+   "company": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "jd": {
+    "type": "string"
+   },
+   "level": {
+    "type": "string"
+   },
+   "mapping": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "jd": {
+       "type": "string"
+      },
+      "priority": {
+       "enum": [
+        "must",
+        "nice"
+       ]
+      },
+      "status": {
+       "enum": [
+        "evidence",
+        "confirmed",
+        "gap"
+       ]
+      },
+      "db_refs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "use": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "jd",
+      "priority",
+      "status",
+      "db_refs",
+      "use"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "example": {
+    "type": "object"
+   },
+   "previous": {
+    "type": "object"
+   },
+   "errors": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "approved_lines": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "where": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "where",
+      "text"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "request": {
+    "type": "string"
+   },
+   "keep_lines": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "company",
+   "role",
+   "jd",
+   "level",
+   "mapping",
+   "example"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "name": {
+    "type": "string"
+   },
+   "contact": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "text"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "summary": {
+    "type": "string"
+   },
+   "experience": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "org": {
+       "type": "string"
+      },
+      "location": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "dates": {
+       "type": "string"
+      },
+      "bullets": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "org",
+      "location",
+      "title",
+      "dates",
+      "bullets"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "projects": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      },
+      "tech": {
+       "type": "string"
+      },
+      "bullets": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "name",
+      "url",
+      "tech",
+      "bullets"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "education": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "org": {
+       "type": "string"
+      },
+      "location": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "dates": {
+       "type": "string"
+      },
+      "bullets": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "org",
+      "location",
+      "title",
+      "dates",
+      "bullets"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "skills": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    }
+   },
+   "section_order": {
+    "type": "array",
+    "items": {
+     "enum": [
+      "education",
+      "experience",
+      "projects",
+      "skills"
+     ]
+    }
+   },
+   "note": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name",
+   "contact",
+   "summary",
+   "experience",
+   "projects",
+   "education",
+   "skills",
+   "section_order"
+  ],
+  "additionalProperties": false
+ }
+}

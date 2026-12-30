@@ -1,0 +1,64 @@
+{
+  "_readme": "Copy to apply.config.local.json and keep only what you need. Everything here is an example. apply.js reads both files; this one is never read.",
+  "candidate_name": "Alex Example",
+  "banned_terms": [
+    "Secret Project"
+  ],
+  "default_titles": {
+    "Northwind Shop": "Software Engineer"
+  },
+  "strongest_roles": [
+    "Northwind Shop"
+  ],
+  "years_note": "Northwind Shop 2y6m = over 2 years",
+  "required_projects": [
+    {
+      "pattern": "trail-?mate",
+      "hint": "TrailMate must be on every resume"
+    }
+  ],
+  "readability": {
+    "org_context": {
+      "Northwind Shop": {
+        "pattern": "grocery",
+        "hint": "say what the company makes, e.g. \"an online grocery store\""
+      }
+    },
+    "internal_names": {
+      "ORCA": "pipeline|orders"
+    },
+    "project_name_min_words": 2
+  },
+  "project_overview": {
+    "TrailMate": {
+      "all": [
+        "hik",
+        "route"
+      ],
+      "hint": "Say it is a hiking-route planner."
+    }
+  },
+  "banned_bullet_patterns": [
+    {
+      "pattern": "\\bmy team of \\d+",
+      "rule": "no team sizes"
+    }
+  ],
+  "date_overrides": [
+    {
+      "rule": "Why these dates differ",
+      "source_pattern": "example\\.com/jobs",
+      "role_pattern": "new[ -]?grad",
+      "org": "Northwind Shop",
+      "dates": "Jan 2023 – Jun 2024",
+      "summary_banned_pattern": "\\d\\+? years"
+    }
+  ],
+  "standing_accepted": [
+    {
+      "text": "A line you always accept, word for word",
+      "reason": "why",
+      "at": "2026-01-01"
+    }
+  ]
+}

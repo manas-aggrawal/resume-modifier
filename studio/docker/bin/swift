@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Stands in for `swift pdf_lines.swift <pdf>`: prints the page count, then "<x>\t<text>" for each line of page 1."""
+import html, re, subprocess, sys
+pdf = sys.argv[-1]
+run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True).stdout
+print('PAGES', re.search(r'^Pages:\s+(\d+)', run('pdfinfo', pdf), re.M)[1])
+words = [(float(a), (float(b) + float(c)) / 2, html.unescape(t)) for a, b, c, t in
+         re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)">(.*?)</word>', run('pdftotext', '-f', '1', '-l', '1', '-bbox', pdf, '-'))]
+lines = []
+for w in sorted(words, key=lambda w: w[1]):
+    if lines and w[1] - lines[-1][0][1] < 5: lines[-1].append(w)
+    else: lines.append([w])
+for l in lines:
+    l.sort(); print(f'{l[0][0]:.1f}\t' + ' '.join(w[2] for w in l))

@@ -1,0 +1,21 @@
+# Only the shared code is tracked. Everything else in this folder is personal and stays on your computer:
+# resume_db.json, recommendations.json, jobs/, tailored/, CLAUDE.local.md and anything you add later.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/examples/
+!/studio/
+!/tools/
+
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local.*
+!/tools/apply.config.local.example.json
+*.pem
+*service-account*.json
+/studio/data/
+/studio/extension/port.js

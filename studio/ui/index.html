@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Studio</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body class="app">
+<header>
+  <svg class="pip" id="mascot" aria-hidden="true"><use href="#pip"/></svg>
+  <div class="hello"><h1>Resume Studio</h1><p id="cheer" aria-live="polite"></p></div>
+  <button id="talk">Chat</button>
+  <div class="goal" id="goal"></div>
+</header>
+<div id="notice"></div>
+<main>
+  <section class="list" aria-label="Jobs">
+    <div class="tools">
+      <div class="seg" id="views" role="group" aria-label="List"></div>
+      <div class="seg" id="regions" role="group" aria-label="Region"></div>
+      <div class="chips" id="filters" role="group" aria-label="Show"></div>
+      <input id="search" type="search" placeholder="Search anything in the list" aria-label="Search jobs">
+      <label class="sort"><select id="sort" aria-label="Sort by"></select></label>
+      <button class="ghost" id="gone" hidden></button>
+      <button class="ghost" id="refresh">Refresh</button>
+    </div>
+    <div class="scroll" id="scroll"><table><thead id="cols"></thead><tbody id="rows"></tbody></table></div>
+    <div class="bar" id="bar"></div>
+  </section>
+  <section class="detail" id="detail" aria-label="Selected job" tabindex="-1"><div id="body"></div><div id="chat"></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="/app.js"></script>
+</body></html>

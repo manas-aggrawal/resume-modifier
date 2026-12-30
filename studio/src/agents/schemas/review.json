@@ -1,0 +1,102 @@
+{
+ "model": "heavy",
+ "input": {
+  "type": "object",
+  "properties": {
+   "criteria": {
+    "type": "string"
+   },
+   "lines": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "i": {
+       "type": "integer"
+      },
+      "where": {
+       "type": "string"
+      },
+      "project": {
+       "type": "boolean"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "i",
+      "where",
+      "project",
+      "text"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "context": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "criteria",
+   "lines",
+   "context"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "i": {
+       "type": "integer"
+      },
+      "product_clear": {
+       "type": "boolean"
+      },
+      "plain_language": {
+       "type": "boolean"
+      },
+      "technical_detail": {
+       "type": "boolean"
+      },
+      "grammar": {
+       "type": "boolean"
+      },
+      "standalone": {
+       "type": "boolean"
+      },
+      "big_picture": {
+       "type": "boolean"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "i",
+      "product_clear",
+      "plain_language",
+      "technical_detail",
+      "grammar",
+      "standalone",
+      "big_picture",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": [
+   "items"
+  ],
+  "additionalProperties": false
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "model": "heavy",
+ "context": "career",
+ "quick": true,
+ "input": {
+  "type": "object",
+  "properties": {
+   "job": {
+    "type": [
+     "object",
+     "null"
+    ],
+    "properties": {
+     "company": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "jd": {
+      "type": "string"
+     },
+     "resume": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "message": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "flagged": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "jobs": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "history": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "who": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "who",
+      "text"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "text": {
+    "type": "string"
+   },
+   "today": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "history",
+   "text"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "reply": {
+    "type": "string"
+   },
+   "action": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "enum": [
+       "redo_resume",
+       "redo_message",
+       "answer"
+      ]
+     },
+     "request": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "request"
+    ],
+    "additionalProperties": false
+   },
+   "remember": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "enum": [
+       "rule",
+       "skill",
+       "achievement"
+      ]
+     },
+     "text": {
+      "type": "string"
+     },
+     "skill": {
+      "type": "string"
+     },
+     "entry_id": {
+      "type": "string"
+     },
+     "achievement": {
+      "type": "object",
+      "properties": {
+       "headline": {
+        "type": "string"
+       },
+       "bullet": {
+        "type": "string"
+       },
+       "what": {
+        "type": "string"
+       },
+       "impact": {
+        "type": "string"
+       },
+       "details": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "metrics": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "tech": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "themes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "scale": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "bullet"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "type",
+     "text"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "reply"
+  ],
+  "additionalProperties": false
+ }
+}

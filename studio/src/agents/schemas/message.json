@@ -1,0 +1,55 @@
+{
+ "model": "heavy",
+ "context": "career",
+ "input": {
+  "type": "object",
+  "properties": {
+   "company": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "jd": {
+    "type": "string"
+   },
+   "instructions": {
+    "type": "string"
+   },
+   "previous": {
+    "type": "string"
+   },
+   "errors": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "request": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "company",
+   "role",
+   "jd",
+   "instructions"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "text": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "text"
+  ],
+  "additionalProperties": false
+ }
+}

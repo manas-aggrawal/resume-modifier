@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Stands in for the Pages script in resume-modifier's apply.js: turns the .docx it names into the .pdf it names.
+
+LibreOffice's lines are taller than Pages' (12.1 against 11 points for the body text), which would push a full
+resume onto a second page. So line heights are set to what Pages uses, on a copy, before converting."""
+import os, re, shutil, subprocess, sys, tempfile, zipfile
+BODY, HEADING, NAME = [int(x) for x in os.environ.get('PAGES_LINES', '220,280,310').split(',')]  # twentieths of a point
+BEFORE, AFTER = [int(x) for x in os.environ.get('PAGES_HEADING', '184,46').split(',')]
+
+def like_pages(name, data):
+    if name == 'word/settings.xml':  # mode 15 squeezes spaces in justified lines, which moves line breaks
+        return re.sub(rb'w:val="15"(?=[^>]*compatibilityMode)', b'w:val="14"', data)
+    if name != 'word/document.xml': return data
+    def para(m):
+        p = m[0]; head = '<w:pBdr>' in p; line = HEADING if head else NAME if '<w:sz w:val="28"/>' in p else BODY
+        def spacing(s):
+            a = dict(re.findall(r'w:(\w+)="(\w+)"', s[0])); a.update(line=line, lineRule='exact')
+            if head: a.update(before=BEFORE, after=AFTER)
+            return '<w:spacing ' + ' '.join(f'w:{k}="{v}"' for k, v in a.items()) + '/>'
+        return re.sub(r'<w:spacing [^>]*/>', spacing, p)
+    return re.sub(r'<w:p>.*?</w:p>', para, data.decode(), flags=re.S).encode()
+
+s = sys.argv[-1]
+if 'count documents' in s: sys.exit(0)
+src, out = re.search(r'open POSIX file "([^"]+)"', s), re.search(r'to POSIX file "([^"]+)" as PDF', s)
+if not (src and out): sys.exit('osascript stand-in: unknown script')
+with tempfile.TemporaryDirectory() as d:
+    copy = os.path.join(d, 'resume.docx')
+    with zipfile.ZipFile(src[1]) as a, zipfile.ZipFile(copy, 'w', zipfile.ZIP_DEFLATED) as b:
+        for n in a.namelist(): b.writestr(n, like_pages(n, a.read(n)))
+    home = os.environ.get('LIBREOFFICE_HOME', '/tmp/libreoffice')
+    subprocess.run(['soffice', f'-env:UserInstallation=file://{home}', '--headless', '--convert-to', 'pdf', '--outdir', d, copy], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, timeout=50)
+    if not os.path.exists(os.path.join(d, 'resume.pdf')): sys.exit('LibreOffice made no PDF')
+    shutil.copyfile(os.path.join(d, 'resume.pdf'), out[1])

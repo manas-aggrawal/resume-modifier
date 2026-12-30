@@ -1,0 +1,17 @@
+{
+  "name": "resume-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bash start.sh",
+    "stop": "bash start.sh stop",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.0.0",
+    "@fontsource-variable/nunito": "^5.0.0",
+    "ajv": "^8.17.1",
+    "google-auth-library": "^10.0.0"
+  }
+}

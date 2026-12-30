@@ -1,0 +1,73 @@
+{
+ "model": "heavy",
+ "context": "career",
+ "quick": true,
+ "input": {
+  "type": "object",
+  "properties": {
+   "company": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "jd": {
+    "type": "string"
+   },
+   "question": {
+    "type": "string"
+   },
+   "previous": {
+    "type": "string"
+   },
+   "request": {
+    "type": "string"
+   },
+   "history": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "who": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "who",
+      "text"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "required": [
+   "company",
+   "role",
+   "jd",
+   "question"
+  ],
+  "additionalProperties": false
+ },
+ "output": {
+  "type": "object",
+  "properties": {
+   "text": {
+    "type": "string"
+   },
+   "check": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "text",
+   "check"
+  ],
+  "additionalProperties": false
+ }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "ALEX EXAMPLE",
+  "contact": [
+    {
+      "text": "Springfield, ST"
+    },
+    {
+      "text": "(000) 000-0000"
+    },
+    {
+      "text": "alex@example.com",
+      "url": "mailto:alex@example.com"
+    },
+    {
+      "text": "Portfolio",
+      "url": "https://example.com"
+    },
+    {
+      "text": "Linkedin",
+      "url": "https://www.linkedin.com/in/alex-example/"
+    },
+    {
+      "text": "Github",
+      "url": "https://github.com/alex-example"
+    }
+  ],
+  "summary": "Backend engineer building fast, reliable APIs and event-driven services on AWS",
+  "section_order": [
+    "experience",
+    "projects",
+    "education",
+    "skills"
+  ],
+  "experience": [
+    {
+      "org": "Northwind Shop",
+      "location": "Springfield, ST",
+      "title": "Software Engineer",
+      "dates": "Jan 2022 – Jun 2024",
+      "bullets": [
+        "Built the checkout REST API for Northwind Shop, an online grocery store, serving 2M+ requests a day, with Redis caching that cut database load by 60%",
+        "Built an event-driven order pipeline on AWS SQS with retries and dead-letter queues, so no grocery order was lost when the delivery partner's API was down"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "TrailMate: Hiking Route Planner",
+      "url": "https://github.com/alex-example/trailmate",
+      "tech": "Python, FastAPI, PostgreSQL, React",
+      "bullets": [
+        "Built a web app where hikers plan routes and share them with friends, with a FastAPI and PostgreSQL backend that suggests trails by distance and climb"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "org": "Example University",
+      "location": "Springfield, ST",
+      "title": "Master of Science – Computer Science | GPA: 3.9",
+      "dates": "Sep 2024 – May 2026",
+      "bullets": [
+        "Teaching Assistant for Software Engineering, supporting 120 students through weekly labs and code reviews"
+      ]
+    }
+  ],
+  "skills": [
+    [
+      "Languages:",
+      "Python, TypeScript, SQL"
+    ],
+    [
+      "Frameworks:",
+      "Node.js, FastAPI, React"
+    ],
+    [
+      "Database:",
+      "PostgreSQL, Redis"
+    ],
+    [
+      "Cloud & DevOps:",
+      "AWS (SQS, Lambda, S3), Docker, CI/CD"
+    ],
+    [
+      "Others:",
+      "REST APIs, event-driven systems, e2e testing"
+    ]
+  ]
+}
