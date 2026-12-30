@@ -67,3 +67,7 @@ These files are gitignored, so they never leave your computer through git:
 - Tested on a Mac. Resume Studio should also run on Linux, or on Windows inside WSL, but that hasn't been tried.
 - Making resumes from a chat needs a Mac, because `tools/apply.js` uses Pages for the PDF. Resume Studio uses LibreOffice instead.
 - Tests: `cd studio && npm install && npm test`. They use only the example data.
+
+## License
+
+[MIT](LICENSE)
