@@ -6,6 +6,18 @@ Makes a one-page resume and a short outreach message for each job you pick, usin
 - **Job finder** (`job-finder/`): finds new jobs that fit you and adds them to that sheet. Optional: you can also fill the sheet yourself.
 - **Claude Code in this folder** (`CLAUDE.md`, `tools/`): the same steps from a chat.
 
+![The job list in Resume Studio, with company, role, location, salary and match for each job](docs/jobs.png)
+
+*Your job list, straight from the Google Sheet.*
+
+![One job open in Resume Studio, with buttons to generate a resume, mark it applied or remove it, and a chat](docs/job-view.png)
+
+*Open a job to make its resume, chat about it or mark it applied.*
+
+![The Chrome extension docked beside a job posting](docs/extension.png)
+
+*The Chrome extension does the same next to the job posting, and helps with application questions.*
+
 Everything runs on your computer. Your career data goes only to Claude, on your own account, and your job list stays in your Google Sheet.
 
 ## Set up
